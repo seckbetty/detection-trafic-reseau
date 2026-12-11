@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Détection de trafic réseau</title></head>
+<body style="font-family:sans-serif; max-width:500px; margin:40px auto;">
+  <h2>Détection d'attaque réseau</h2>
+  <form id="f">
+    <label>ip.proto: <input name="ip.proto" value="6"></label><br>
+    <label>frame.len: <input name="frame.len" value="60"></label><br>
+    <label>tcp.srcport: <input name="tcp.srcport" value="43960"></label><br>
+    <label>tcp.dstport: <input name="tcp.dstport" value="80"></label><br>
+    <label>tcp.flags: <input name="tcp.flags" value="0x0002"></label><br>
+    <label>tcp.len: <input name="tcp.len" value="0"></label><br>
+    <label>tcp.window_size_value: <input name="tcp.window_size_value" value="64240"></label><br>
+    <button type="submit">Prédire</button>
+  </form>
+  <p id="result"></p>
+<script>
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  for (const k in data) if (k !== "tcp.flags") data[k] = Number(data[k]);
+  const res = await fetch("/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+  const j = await res.json();
+  document.getElementById("result").textContent = JSON.stringify(j);
+};
+</script>
+</body>
+</html>
