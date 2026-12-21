@@ -123,3 +123,18 @@ Les captures du TP se trouvent dans `docs/captures/`.
 - Autres attaques (scan de ports, UDP flood, brute force SSH) en classification multi-classes
 - Validation croisée et test sur du trafic jamais vu
 - Conteneurisation avec Docker
+### Entraînement et évaluation
+
+![Chargement du jeu de données](docs/captures/ml_chargement_dataset.jpg)
+
+![Rapport Random Forest](docs/captures/ml_rapport_random_forest.jpg)
+
+![Rapport Decision Tree](docs/captures/ml_rapport_decision_tree.jpg)
+
+![Matrices de confusion](docs/captures/ml_matrices_confusion.jpg)
+
+![Comparaison des modèles](docs/captures/ml_comparaison_modeles.jpg)
+
+![Importance des variables](docs/captures/ml_importance_graphique.jpg)
+
+![Sauvegarde du modèle](docs/captures/ml_importance_sauvegarde_modele.jpg)
